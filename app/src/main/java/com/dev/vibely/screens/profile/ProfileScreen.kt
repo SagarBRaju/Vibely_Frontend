@@ -1,0 +1,176 @@
+package com.dev.vibely.screens.profile
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.dev.chatapp.R
+import com.dev.vibely.components.AppBackButton
+import com.dev.vibely.components.AppColors
+import com.dev.vibely.components.clickDebounce
+import com.dev.vibely.components.imageicon.AppImage
+import com.dev.vibely.components.text.AppText
+
+@Composable
+fun ProfileScreen(
+    name: String = "Alex Marshall",
+    username: String = "@alex_marshall",
+    onLogout: () -> Unit = {}
+) {
+
+    val menuItems = listOf(
+        ProfileMenu(Icons.Outlined.Settings, "Settings"),
+        ProfileMenu(Icons.Outlined.Person, "Friends"),
+        ProfileMenu(Icons.Outlined.Group, "New Group"),
+        ProfileMenu(Icons.Outlined.SupportAgent, "Support"),
+        ProfileMenu(Icons.Outlined.Share, "Share App"),
+        ProfileMenu(Icons.Outlined.Info, "About Us"),
+        ProfileMenu(
+            icon = Icons.Outlined.Logout,
+            title = "Logout",
+            isLogout = true,
+            onClick = onLogout
+        )
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AppColors.AppBg)
+    ) {
+
+        AppBackButton(showText = true)
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Color.White,
+                    RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+                )
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+            Spacer(modifier = Modifier.height(36.dp))
+
+            AppImage(
+                model = R.drawable.main_chat_bg,
+                contentDescription = null,
+                modifier = Modifier
+                    .size(110.dp)
+                    .clip(CircleShape)
+            )
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            AppText(
+                text = name,
+                fontSize = 22,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            AppText(
+                text = username,
+                fontSize = 14,
+                color = Color.Gray
+            )
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            Button(
+                onClick = {},
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AppColors.PrimaryPink
+                )
+            ) {
+                AppText(
+                    text = "Edit Profile",
+                    color = Color.White
+                )
+            }
+
+            Spacer(modifier = Modifier.height(36.dp))
+
+            HorizontalDivider(
+                thickness = 1.dp,
+                color = Color(0xFFEAEAEA)
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            menuItems.forEachIndexed { index, item ->
+
+                ProfileMenuItem(
+                    icon = item.icon,
+                    title = item.title,
+                    isLogout = item.isLogout,
+                    onClick = item.onClick
+                )
+
+                if (index != menuItems.lastIndex) {
+                    HorizontalDivider(
+                        thickness = 0.6.dp,
+                        color = Color(0xFFF0F0F0)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(40.dp))
+        }
+    }
+}
+
+@Composable
+private fun ProfileMenuItem(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    isLogout: Boolean,
+    onClick: () -> Unit
+) {
+
+    val contentColor = if (isLogout) Color(0xFFE53935) else Color.Black
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickDebounce { onClick() }
+            .padding(vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = contentColor
+        )
+
+        Spacer(modifier = Modifier.width(18.dp))
+
+        AppText(
+            text = title,
+            fontSize = 16,
+            color = contentColor
+        )
+    }
+}
