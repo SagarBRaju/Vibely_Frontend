@@ -10,11 +10,13 @@ open class AppSharedViewModel : ViewModel() {
     private val sessionManager = AppModule.sessionManager
 
     protected fun saveUserSession(
-        token: String,
+        accessToken: String,
+        refreshToken: String,
         userId: String
     ) {
+        println( "token"+accessToken)
         viewModelScope.launch {
-            sessionManager.saveUserSession(token, "", userId)
+            sessionManager.saveUserSession(accessToken, refreshToken, userId)
         }
     }
 }

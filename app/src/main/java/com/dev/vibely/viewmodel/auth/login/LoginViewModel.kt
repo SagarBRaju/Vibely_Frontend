@@ -224,11 +224,13 @@ class LoginViewModel : AppSharedViewModel() {
 
             if (response is NetworkResult.Success) {
                 val accessToken = response.data?.accessToken
+                val refreshToken = response.data?.refreshToken
                 val userId = response.data?.userId
-                if (accessToken != null && userId != null)
+                if (accessToken != null && userId != null && refreshToken != null)
                     saveUserSession(
-                        token = accessToken,
-                        userId = userId
+                        accessToken = accessToken,
+                        userId = userId,
+                        refreshToken = refreshToken
                     )
             }
         }
