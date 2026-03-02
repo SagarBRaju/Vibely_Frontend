@@ -1,8 +1,11 @@
-package com.dev.vibely.viewmodel
+package com.dev.vibely.viewmodel.base
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.dev.vibely.networkutil.response.ProfileResponse
 import com.dev.vibely.util.AppModule
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 open class AppSharedViewModel : ViewModel() {
@@ -18,5 +21,12 @@ open class AppSharedViewModel : ViewModel() {
         viewModelScope.launch {
             sessionManager.saveUserSession(accessToken, refreshToken, userId)
         }
+    }
+
+    private val _profileState = MutableStateFlow<ProfileResponse?>(null)
+    val profileState = _profileState.asStateFlow()
+
+    fun setProfile(profile: ProfileResponse) {
+        _profileState.value = profile
     }
 }
