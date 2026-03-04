@@ -10,7 +10,8 @@ fun AppNavHost() {
 
     NavHost(
         navController = navController,
-        startDestination = Routes.PROFILE
+        startDestination = Routes.SPLASH,
+        route = "root_graph"
     ) {
         appNavGraph(navController)
     }

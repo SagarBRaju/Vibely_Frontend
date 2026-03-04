@@ -7,7 +7,7 @@ import com.dev.vibely.networkutil.request.LoginEmailAndPasswordRequest
 import com.dev.vibely.networkutil.response.TokenResponse
 import com.dev.vibely.screens.auth.login.LoginType
 import com.dev.vibely.util.AppModule
-import com.dev.vibely.viewmodel.AppSharedViewModel
+import com.dev.vibely.viewmodel.base.AppSharedViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -224,11 +224,13 @@ class LoginViewModel : AppSharedViewModel() {
 
             if (response is NetworkResult.Success) {
                 val accessToken = response.data?.accessToken
+                val refreshToken = response.data?.refreshToken
                 val userId = response.data?.userId
-                if (accessToken != null && userId != null)
+                if (accessToken != null && userId != null && refreshToken != null)
                     saveUserSession(
-                        token = accessToken,
-                        userId = userId
+                        accessToken = accessToken,
+                        userId = userId,
+                        refreshToken = refreshToken
                     )
             }
         }

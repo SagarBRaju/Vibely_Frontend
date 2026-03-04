@@ -1,5 +1,6 @@
 package com.dev.vibely.screens.profile
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -10,24 +11,34 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 import com.dev.chatapp.R
 import com.dev.vibely.components.AppBackButton
 import com.dev.vibely.components.AppColors
 import com.dev.vibely.components.clickDebounce
 import com.dev.vibely.components.imageicon.AppImage
 import com.dev.vibely.components.text.AppText
+import com.dev.vibely.viewmodel.base.AppSharedViewModel
 
+@SuppressLint("UnrememberedGetBackStackEntry")
 @Composable
 fun ProfileScreen(
+    navHostController: NavHostController,
     name: String = "Alex Marshall",
-    username: String = "@alex_marshall",
-    onLogout: () -> Unit = {}
+    onLogout: () -> Unit = {},
 ) {
+    val sharedVm: AppSharedViewModel =
+        viewModel(navHostController.getBackStackEntry("root_graph"))
+    val profile by sharedVm.profileState.collectAsState()
+    println(profile?.email)
 
     val menuItems = listOf(
         ProfileMenu(Icons.Outlined.Settings, "Settings"),
@@ -86,11 +97,13 @@ fun ProfileScreen(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            AppText(
-                text = username,
-                fontSize = 14,
-                color = Color.Gray
-            )
+            profile?.let {
+                AppText(
+                    text = it.email,
+                    fontSize = 14,
+                    color = Color.Gray
+                )
+            }
 
             Spacer(modifier = Modifier.height(28.dp))
 

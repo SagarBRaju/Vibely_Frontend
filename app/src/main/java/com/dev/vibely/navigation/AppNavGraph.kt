@@ -50,6 +50,6 @@ fun NavGraphBuilder.appNavGraph(navController: NavHostController) {
 
     //home
     composable(Routes.PROFILE) {
-        ProfileScreen()
+        ProfileScreen(navController)
     }
 }
