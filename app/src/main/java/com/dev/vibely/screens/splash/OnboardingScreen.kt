@@ -108,7 +108,7 @@ fun OnboardingScreen(navController: NavHostController) {
                 .padding(24.dp)
                 .align(Alignment.End),
             cornerRadius = 10,
-            backgroundColor = AppColors.primaryButtonColor
+            backgroundColor = AppColors.PrimaryButtonColor
         ) {
             Text(
                 pages[pagerState.currentPage].buttonText,

@@ -11,9 +11,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import com.dev.chatapp.R
+import com.dev.vibely.components.clickDebounce
 import com.dev.vibely.components.imageicon.AppImage
 import com.dev.vibely.components.text.AppText
+import com.dev.vibely.navigation.Routes
+import okhttp3.Route
 
 @Composable
 fun AppLogo(
@@ -21,10 +25,11 @@ fun AppLogo(
     logo: Any = R.drawable.main_chat_bg,
     appName: String = "Vibely",
     showName: Boolean = false,
-    logoSize: Int = 20
+    logoSize: Int = 20,
+    navHostController: NavHostController
 ) {
     Row(
-        modifier = modifier,
+        modifier = modifier.clickDebounce { navHostController.navigate(Routes.ABOUT) },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {

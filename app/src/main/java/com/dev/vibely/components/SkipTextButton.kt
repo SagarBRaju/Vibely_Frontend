@@ -14,7 +14,7 @@ fun SkipTextButton(
 ) {
     Text(
         "Skip",
-        color = AppColors.primaryButtonColor,
+        color = AppColors.PrimaryButtonColor,
         modifier = modifier
             .clickDebounce {
                 onClick()

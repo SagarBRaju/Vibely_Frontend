@@ -1,4 +1,4 @@
-package com.dev.vibely.screens.auth
+package com.dev.vibely.screens.auth.forgotpassword
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -62,7 +62,7 @@ fun ForgotPasswordScreen(
     ) {
 
         if (step != ResetStep.SUCCESS) {
-            AppLogo(logoSize = 200)
+            AppLogo(logoSize = 200, navHostController = navController)
 
             Spacer(Modifier.height(16.dp))
 
@@ -196,7 +196,7 @@ fun ForgotPasswordScreen(
                 horizontalAlignment =
                 Alignment.CenterHorizontally
             ) {
-                AppLogo(logoSize = 200)
+                AppLogo(logoSize = 200, navHostController = navController)
 
                 AppHeading("Password Updated Successfully")
 
@@ -219,7 +219,7 @@ fun ForgotPasswordScreen(
                 ) {
                     AppText(
                         "Back to Login",
-                        color = Color.White
+                        color = AppColors.White
                     )
                 }
             }

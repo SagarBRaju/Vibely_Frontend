@@ -54,7 +54,7 @@ class SplashViewModel() : AppSharedViewModel() {
 
                 is NetworkResult.Success -> {
                     setProfile(profileResult.data!!)
-                    _destination.value = Routes.PROFILE
+                    _destination.value = Routes.HOME
                 }
 
                 is NetworkResult.Error -> {

@@ -1,4 +1,4 @@
-package com.dev.vibely.screens.auth
+package com.dev.vibely.screens.auth.register
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -38,12 +38,15 @@ import com.dev.vibely.components.clickDebounce
 import com.dev.vibely.components.imageicon.AppIcon
 import com.dev.vibely.components.loader.VibelyWaveLoader
 import com.dev.vibely.components.logo.AppLogo
+import com.dev.vibely.components.password.PasswordValidationState
+import com.dev.vibely.components.password.PasswordValidationView
 import com.dev.vibely.components.text.AppHeading
 import com.dev.vibely.components.text.AppText
 import com.dev.vibely.components.text.ErrorText
 import com.dev.vibely.components.textfield.AppTextField
 import com.dev.vibely.navigation.Routes
 import com.dev.vibely.network.base.res.NetworkResult
+import com.dev.vibely.screens.legal.LegalType
 import com.dev.vibely.viewmodel.auth.register.RegisterViewModel
 
 @Composable
@@ -102,7 +105,7 @@ fun RegisterScreen(
             .fillMaxSize()
             .background(AppColors.AppBg)
     ) {
-        AppLogo(logoSize = 50)
+        AppLogo(logoSize = 50, navHostController = navHostController)
 
         Column(
             modifier = Modifier
@@ -139,7 +142,7 @@ fun RegisterScreen(
                 isError = emailError != null,
                 supportingText = {
                     emailError?.let {
-                        AppText(it, color = Color.Red, fontSize = 12)
+                        AppText(it, color = AppColors.Red, fontSize = 12)
                     }
                 },
                 keyboardOptions = KeyboardOptions(
@@ -163,9 +166,9 @@ fun RegisterScreen(
                 label = "Password",
                 isError = passwordError != null,
                 supportingText = {
-                    passwordError?.let {
-                        AppText(it, color = Color.Red, fontSize = 12)
-                    }
+                    PasswordValidationView(
+                        state = validatePassword(password)
+                    )
                 },
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
@@ -236,6 +239,9 @@ fun RegisterScreen(
                     text = "Terms & Conditions",
                     color = AppColors.PrimaryPink,
                     modifier = Modifier.clickDebounce {
+                        navHostController.currentBackStackEntry
+                            ?.savedStateHandle
+                            ?.set("termType", LegalType.TERMS.name)
                         navHostController.navigate(Routes.TERMS_AND_CONDITIONS)
                     }
                 )
@@ -288,4 +294,18 @@ fun RegisterScreen(
             }
         }
     }
+}
+
+fun validatePassword(password: String): PasswordValidationState {
+    val isValid =
+        password.length >= 8 &&
+                password.any { it.isLetter() } &&
+                password.any { it.isDigit() }
+
+    return PasswordValidationState(
+        hasNumber = isValid,
+        hasUppercase = isValid,
+        hasSpecialChar = isValid,
+        hasMinLength = isValid
+    )
 }

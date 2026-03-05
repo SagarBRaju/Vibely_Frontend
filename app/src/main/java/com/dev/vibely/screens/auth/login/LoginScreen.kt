@@ -49,7 +49,7 @@ fun LoginScreen(
             .fillMaxSize()
             .background(AppColors.White)
     ) {
-        LoginHeader()
+        LoginHeader(navHostController)
 
         Column(
             modifier = Modifier
@@ -123,7 +123,7 @@ fun PasswordLoginSection(
     LaunchedEffect(key1 = loginWithEmailAndPasswordResponse) {
         if (response != null) {
             if (response.code == 200){
-                navHostController.navigate(Routes.PROFILE) {
+                navHostController.navigate(Routes.HOME) {
                     popUpTo(0) {
                         inclusive = true
                     }
@@ -144,23 +144,16 @@ fun PasswordLoginSection(
             ),
             supportingText = {
                 emailError?.let {
-                    AppText(it, color = Color.Red, fontSize = 12)
+                    AppText(it, color = AppColors.Red, fontSize = 12)
                 }
             },
         )
-
-
 
         AppTextField(
             value = password,
             onValueChange = viewModel::updatePassword,
             label = "Password",
             isPasswordField = true,
-            supportingText = {
-                passwordError?.let {
-                    AppText(it, color = Color.Red, fontSize = 12)
-                }
-            },
         )
 
         if (isError) {
@@ -197,7 +190,7 @@ fun PasswordLoginSection(
                 cornerRadius = 10,
                 backgroundColor = AppColors.Blue
             ) {
-                AppText("Login", color = Color.White)
+                AppText("Login", color = AppColors.White)
             }
         }
 
@@ -363,7 +356,7 @@ fun ResendOtpSection(
     if (resendTimer > 0) {
         AppText(
             "Resend in ${resendTimer}s",
-            color = Color.Gray
+            color = AppColors.Gray
         )
 
     } else {
@@ -378,12 +371,14 @@ fun ResendOtpSection(
 }
 
 @Composable
-fun LoginHeader() {
+fun LoginHeader(
+    navHostController: NavHostController
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
     ) {
-        AppLogo(logoSize = 50)
+        AppLogo(logoSize = 50, navHostController = navHostController)
     }
 }
 

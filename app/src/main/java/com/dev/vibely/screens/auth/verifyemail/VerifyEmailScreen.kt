@@ -1,4 +1,4 @@
-package com.dev.vibely.screens.auth
+package com.dev.vibely.screens.auth.verifyemail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -97,7 +97,8 @@ fun VerifyEmailScreen(
                             viewModel.verifyEmail(otpId, email)
                         }
                     },
-                    onResendClick = viewModel::resendCode
+                    onResendClick = viewModel::resendCode,
+                    navHostController = navHostController
                 )
             }
         }
@@ -113,6 +114,7 @@ private fun VerifyEmailContent(
     onOtpChange: (String) -> Unit,
     onVerifyClick: () -> Unit,
     onResendClick: () -> Unit,
+    navHostController: NavHostController
 ) {
     val isLoading = verifyState is NetworkResult.Loading
     val isError = verifyState is NetworkResult.Error
@@ -127,7 +129,7 @@ private fun VerifyEmailContent(
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        AppLogo(logo = R.drawable.main_chat_bg, logoSize = 200)
+        AppLogo(logo = R.drawable.main_chat_bg, logoSize = 200, navHostController = navHostController)
 
         AppHeading("Verify your email")
 
@@ -287,7 +289,7 @@ fun EmailVerificationSuccessSection(
                 AppText(
                     text = "Copied to clipboard",
                     fontSize = 12,
-                    color = Color(0xFF4CAF50)
+                    color = AppColors.SuccessGreen
                 )
             }
         }

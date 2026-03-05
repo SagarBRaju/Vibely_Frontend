@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.dev.vibely.components.AppColors
 
 @Composable
 fun Indicator(
@@ -45,7 +46,7 @@ fun Indicator(
                 targetValue = if (isSelected)
                     Color(0xFF4A7C59)
                 else
-                    Color.LightGray,
+                    AppColors.LightGray,
                 animationSpec = tween(durationMillis = 300),
                 label = "colorAnim"
             )

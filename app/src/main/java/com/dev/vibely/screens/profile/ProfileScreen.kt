@@ -23,9 +23,12 @@ import androidx.navigation.NavHostController
 import com.dev.chatapp.R
 import com.dev.vibely.components.AppBackButton
 import com.dev.vibely.components.AppColors
+import com.dev.vibely.components.buttons.PrimaryButton
 import com.dev.vibely.components.clickDebounce
+import com.dev.vibely.components.imageicon.AppIcon
 import com.dev.vibely.components.imageicon.AppImage
 import com.dev.vibely.components.text.AppText
+import com.dev.vibely.navigation.Routes
 import com.dev.vibely.viewmodel.base.AppSharedViewModel
 
 @SuppressLint("UnrememberedGetBackStackEntry")
@@ -69,7 +72,7 @@ fun ProfileScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
-                    Color.White,
+                    AppColors.White,
                     RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
                 )
                 .verticalScroll(rememberScrollState())
@@ -107,15 +110,15 @@ fun ProfileScreen(
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            Button(
-                onClick = {},
+            PrimaryButton(
+                onClick = {
+                    navHostController.navigate(Routes.EDIT_PROFILE)
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = AppColors.PrimaryPink
-                )
+                cornerRadius = 14,
+                backgroundColor = AppColors.PrimaryPink
             ) {
                 AppText(
                     text = "Edit Profile",
@@ -127,7 +130,7 @@ fun ProfileScreen(
 
             HorizontalDivider(
                 thickness = 1.dp,
-                color = Color(0xFFEAEAEA)
+                color = AppColors.DividerGray
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -144,7 +147,7 @@ fun ProfileScreen(
                 if (index != menuItems.lastIndex) {
                     HorizontalDivider(
                         thickness = 0.6.dp,
-                        color = Color(0xFFF0F0F0)
+                        color = AppColors.DividerGray
                     )
                 }
             }
@@ -172,8 +175,8 @@ private fun ProfileMenuItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
 
-        Icon(
-            imageVector = icon,
+        AppIcon(
+            icon = icon,
             contentDescription = null,
             tint = contentColor
         )
